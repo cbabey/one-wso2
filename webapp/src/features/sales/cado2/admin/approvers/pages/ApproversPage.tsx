@@ -23,7 +23,7 @@ import { useApproverDirectory } from "@features/sales/cado2/admin/approvers/api/
 import { gaps } from "@features/sales/cado2/admin/approvers/model/directoryModel";
 import RoleCard from "@features/sales/cado2/admin/approvers/components/RoleCard";
 import { BranchCard, BranchList, TreeItem } from "@features/sales/cado2/admin/approvers/components/TreeParts";
-import { schemePalette, tint } from "@features/sales/cado2/admin/approvers/model/schemeColors";
+import { schemePalette, tint } from "@utils/schemeColors";
 
 /**
  * CadO2 Admin → Approvers by Region (D209), as one tree: the approval

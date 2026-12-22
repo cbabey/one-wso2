@@ -16,7 +16,7 @@
 
 import type { JSX, ReactNode } from "react";
 import { Box, Stack, Typography, type Theme } from "@wso2/oxygen-ui";
-import { schemePalette, tint } from "@features/sales/cado2/admin/approvers/model/schemeColors";
+import { schemePalette, tint } from "@utils/schemeColors";
 
 /** The tree's lines. */
 const LINE = (t: Theme) => schemePalette(t).divider;

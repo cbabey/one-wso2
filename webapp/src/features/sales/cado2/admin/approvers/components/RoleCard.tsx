@@ -19,7 +19,7 @@ import { Avatar, Box, Chip, Stack, Typography } from "@wso2/oxygen-ui";
 import type { ApproverGroup, ApproverRole } from "@features/sales/cado2/admin/approvers/api/useApproverDirectory";
 import { regionsWith, shownGroups } from "@features/sales/cado2/admin/approvers/model/directoryModel";
 import { initialsOf } from "@features/sales/cado2/utils/initials";
-import { schemePalette, tint } from "@features/sales/cado2/admin/approvers/model/schemeColors";
+import { schemePalette, textTint, tint } from "@utils/schemeColors";
 
 /** One person who holds the role. */
 function Person({ email, regional }: { readonly email: string; readonly regional: boolean }): JSX.Element {
@@ -106,6 +106,7 @@ export default function RoleCard({
           variant="outlined"
           color={role.regional ? "primary" : "default"}
           label={role.regional ? "By region" : "All regions"}
+          sx={role.regional ? (t) => ({ color: textTint(t, schemePalette(t).primary.main, 55) }) : undefined}
         />
       </Stack>
       {byRegion ? (

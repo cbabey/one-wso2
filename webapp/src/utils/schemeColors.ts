@@ -17,10 +17,23 @@
 import type { Theme } from "@wso2/oxygen-ui";
 
 /**
- * The palette of the colour scheme in use. The theme uses CSS variables, so
- * `t.palette` alone always holds the light scheme's colours.
+ * Colours that follow the colour scheme in use, for `sx` callbacks.
+ *
+ * The themes use CSS variables, so `t.palette` alone always holds the light
+ * scheme's colours: a `t.palette.*` value in `sx` stays light in dark mode.
+ * `alpha()` cannot take a CSS variable, so tints use `color-mix` instead.
  */
+
+/** The palette of the colour scheme in use. */
 export const schemePalette = (t: Theme) => (t.vars ?? t).palette;
 
 /** A colour at `percent` strength over what is behind it, in either scheme. */
 export const tint = (color: string, percent: number) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+
+/**
+ * `percent`% of `color`, the rest the body text colour: a coloured label that
+ * keeps small-text contrast (4.5:1) on paper in either scheme, where
+ * `primary.main` alone can fall short in dark mode (55% passes every theme).
+ */
+export const textTint = (t: Theme, color: string, percent: number) =>
+  `color-mix(in srgb, ${color} ${percent}%, ${schemePalette(t).text.primary})`;
